@@ -1,6 +1,6 @@
 # ECHO_TAG.zip — source archive audit
 
-This document records what was actually supplied in the ZIP, the checks performed during import, and issues to resolve before describing the repository as a complete release. It is a static review; the hardware was not flashed, the LoRa link was not exercised, and the saved pickle files were not loaded.
+This document records what was supplied in the ZIP, what has actually been committed, and issues to resolve before describing the repository as a complete release. The anchor/gateway/ML text sources have been committed. Dataset binaries, result CSV/images, and model binaries were reviewed locally but are not yet committed. This is a static review; the hardware was not flashed, the LoRa link was not exercised, and the saved pickle files were not loaded.
 
 ## 1. Archive inventory
 
@@ -12,14 +12,14 @@ This document records what was actually supplied in the ZIP, the checks performe
 | echotag_gateway.py | Raspberry Pi UDP listener, rolling RF features, model inference and MQTT publication | Included; model loading path changed to sibling Machine_Learning directory |
 | udp_test_sender.py | Local UDP test packet generator | Included |
 | Eight ML scripts | Classifier/regressor training, testing, inference and plotting | Included; log-distance model output name aligned with gateway's expected name |
-| master_dataset.csv | 2,466 rows including 198 blank trailing rows; 23 columns | Cleaned 2,268 non-empty rows and stored as compressed CSV |
-| master_Dataset1.xlsx | 2,268 data rows; disagrees with CSV on 250 zone labels | Not copied into repo; discrepancy is documented below |
-| distance_plot_prediction_results.csv | 454 saved actual/predicted distance rows | Included under Results/ |
+| master_dataset.csv | 2,466 rows including 198 blank trailing rows; 23 columns | Reviewed locally; cleaned copy prepared but not yet committed |
+| master_Dataset1.xlsx | 2,268 data rows; disagrees with CSV on 250 zone labels | Reviewed locally; not yet committed; discrepancy is documented below |
+| distance_plot_prediction_results.csv | 454 saved actual/predicted distance rows | Reviewed locally; not yet committed |
 | Seven .pkl files | Trained model and label-encoder artifacts | Not copied; see model safety/version note below |
 | Architecture.jpeg | Architecture/flow diagram labels Anchor C as master | Not copied pending correction; contradicts firmware and main presentation |
 | CSRC-POSTER.pdf | One-page poster; poster workflow also labels Anchor C as master | Not copied; includes team names and student IDs |
 | EchoTag_Final_CSRC_Presentation(up).pptx | Eight-slide presentation; identifies Anchor A as master and includes team names/student IDs | Not copied in this public import to avoid exposing personal student identifiers without team consent |
-| Result PNG files | Zone and obstacle confusion matrices, and two distance-regression plots | Inspected; numerical results are recorded below. Original PNGs are not included in this text-source import |
+| Result PNG files | Zone and obstacle confusion matrices, and two distance-regression plots | Inspected locally; original images are not yet committed |
 
 ## 2. Firmware review
 
