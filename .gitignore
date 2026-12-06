@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.log
+
+# Generated ML artifacts: regenerate from the included dataset
+*.pkl
+*.joblib
+Machine_Learning/master_dataset.csv
+
+# Local firmware/network credentials
+secrets.h
+network_config.h
+credentials.h
+*.local.h
+
+# Embedded build outputs
+.pio/
+build/
