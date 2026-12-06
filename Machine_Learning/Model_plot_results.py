@@ -152,7 +152,7 @@ X_train_o, X_test_o, y_train_o, y_test_o = train_test_split(
 
 y_obs_pred = obstacle_model.predict(X_test_o)
 
-cm_obs = confusion_matrix(y_obs_test := y_test_o, y_pred := y_obs_pred)
+cm_obs = confusion_matrix(y_test_o, y_obs_pred)
 
 disp_obs = ConfusionMatrixDisplay(
     confusion_matrix=cm_obs,
