@@ -2,7 +2,7 @@
 
 EchoTag is a student engineering project exploring lost-device tracking without relying on GPS. The supplied implementation combines BLE proximity interaction, LoRa telemetry observed by three ESP32 anchors, a Raspberry Pi UDP/MQTT gateway, and machine-learning models for RF-based zone, obstacle, and distance estimation.
 
-> **Repository status:** This is a source-code and dataset import from the supplied ECHO_TAG.zip, with public-facing network values replaced by placeholders. It is not yet a fully reproducible hardware release. The archive did not contain the main ESP32-S3 LoRa tag firmware, Android application source, or editable schematic/PCB project. See Documentation/PROJECT_AUDIT.md for the detailed file-by-file review and unresolved differences.
+> **Repository status:** The anchor firmware snapshots, Raspberry Pi gateway, UDP test sender, and ML source scripts from ECHO_TAG.zip are now committed. The dataset, saved result CSV, plot images, and model binaries have been reviewed locally but are **not yet committed**. The archive did not contain the final ESP32-S3 LoRa tag firmware, Android app source, or editable schematic/PCB project. See Documentation/PROJECT_AUDIT.md for the full audit.
 
 ## System flow represented by the supplied source
 
@@ -18,15 +18,15 @@ The code currently identifies **Anchor A as the master**. One separate architect
 - Firmware/ — Anchor A master, configurable B/C relay, and a separate BLE captive-portal prototype.
 - Gateway/ — Raspberry Pi UDP/MQTT gateway and a local UDP test sender.
 - Machine_Learning/ — zone and obstacle classifiers, distance regressors, inference helpers, and plotting scripts.
-- Dataset/ — compressed cleaned CSV and a helper to reconstruct the CSV expected by the ML scripts.
-- Results/ — the saved distance-prediction output CSV. Image plots from the archive are described in the audit but are not included in this import.
+- Dataset/ — preparation helper and audit notes; the actual CSV data file is still pending upload.
+- Results/ — result interpretation notes; the prediction CSV and plot images are still pending upload.
 - Documentation/ — the archive audit and architecture notes.
 
 ## Dataset summary
 
-The cleaned dataset contains 2,268 measurement rows and 23 columns. All records identify ANCHOR_A. The original CSV contained 198 entirely blank rows at the end; these were removed for the checked-in compressed copy. The dataset contains distances of 1, 3, 5, 10, 50, 150, 350, and 400 metres.
+The two dataset files were inspected locally but are not yet in this repository. The Excel workbook contains 2,268 rows and 23 columns. The CSV has those 2,268 populated rows plus 198 fully blank trailing rows. Both versions contain only ANCHOR_A observations and distances of 1, 3, 5, 10, 50, 150, 350, and 400 metres.
 
-The companion Excel workbook differs from the CSV in 250 zone labels: rows at 5 m with condition OBSTRUCTED_MID are labelled MID in the CSV and NEAR in the workbook. The checked-in dataset uses the CSV labels because they align with the supplied training script and plotted zone-confusion-matrix class support. Review Documentation/PROJECT_AUDIT.md before using the workbook or treating either copy as final ground truth.
+The CSV and workbook disagree on 250 zone labels: rows at 5 m with condition OBSTRUCTED_MID are MID in the CSV and NEAR in the workbook. Neither version is silently treated as final ground truth. The two versions should be retained separately when the dataset is added. Review Documentation/PROJECT_AUDIT.md before training.
 
 ## Results available in the supplied artifacts
 
@@ -48,7 +48,7 @@ Python dependencies are listed in requirements.txt. Use a virtual environment, t
     pip install -r requirements.txt
     python Dataset/prepare_dataset.py
 
-The dataset helper writes Machine_Learning/master_dataset.csv, which matches the relative path expected by the training scripts.
+The dataset helper expects Dataset/master_dataset.csv.gz and writes Machine_Learning/master_dataset.csv. **The compressed dataset is not currently in the repository**, so this step will fail until the data file is added.
 
 Generate the three model files required by the gateway by running these scripts from Machine_Learning:
 
@@ -73,4 +73,4 @@ The relay sketch defaults to Anchor B with a 700 ms delay. For an Anchor C build
 
 Do not commit real Wi-Fi credentials, private network addresses, broker credentials, or access tokens. The public firmware copies replace the Wi-Fi values and private Pi address from the archive. The gateway publishes to the public HiveMQ broker over unencrypted MQTT port 1883; treat the topic and messages as public. Use an authenticated TLS-enabled broker for any non-demo deployment.
 
-The original poster and PowerPoint contain team members' student IDs and names. They are not copied into this public repository in this import. Check with every contributor before publishing those presentation files. No license was included in the archive, so no license has been added.
+The original poster and PowerPoint contain team members' names and student IDs. They are not copied into this public repository. Check with every contributor before publishing redacted versions. No license was included in the archive, so no license has been added.
