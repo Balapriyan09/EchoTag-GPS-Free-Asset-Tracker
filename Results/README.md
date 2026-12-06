@@ -1,6 +1,6 @@
 # Saved result data
 
-The original archive supplied the distance-prediction CSV and four result PNG files. The distance-prediction CSV is included here. The result images were inspected but are not copied in this source-only import.
+The original archive supplied the distance-prediction CSV and four result PNG files. They were inspected locally, but neither the CSV nor images have been committed to this repository yet.
 
 Derived from the supplied confusion-matrix images: zone classification 452/454 (99.56%) and obstacle classification 378/454 (83.26%). The PowerPoint separately reports 88.2% zone accuracy for a 97/110 test set. Do not merge those values; see Documentation/PROJECT_AUDIT.md.
 
