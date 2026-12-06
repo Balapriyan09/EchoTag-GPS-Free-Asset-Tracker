@@ -2,7 +2,7 @@
 
 EchoTag is a student engineering project exploring lost-device tracking without relying on GPS. The supplied implementation combines BLE proximity interaction, LoRa telemetry observed by three ESP32 anchors, a Raspberry Pi UDP/MQTT gateway, and machine-learning models for RF-based zone, obstacle, and distance estimation.
 
-> **Repository status:** The anchor firmware snapshots, Raspberry Pi gateway, UDP test sender, and ML source scripts from ECHO_TAG.zip are now committed. The dataset, saved result CSV, plot images, and model binaries have been reviewed locally but are **not yet committed**. The archive did not contain the final ESP32-S3 LoRa tag firmware, Android app source, or editable schematic/PCB project. See Documentation/PROJECT_AUDIT.md for the full audit.
+> **Repository status:** The anchor firmware snapshots, Raspberry Pi gateway, UDP test sender, and ML source scripts from ECHO_TAG.zip are now committed. The dataset, saved result CSV, plot images, and model binaries have been reviewed locally but are **not yet committed**. The archive did not contain the final ESP32-S3 LoRa tag firmware, Android app source, or editable schematic/PCB project. See Documentation/PROJECT_AUDIT.md for the full audit and Documentation/UPLOAD_STATUS.md for the exact committed/pending file list.
 
 ## System flow represented by the supplied source
 
