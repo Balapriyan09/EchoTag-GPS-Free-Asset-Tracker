@@ -1,7 +1,9 @@
 # Hardware references
 
-The supplied archive did not contain editable schematic, PCB layout, BOM, or manufacturing files. The only hardware-oriented visual was `Architecture.jpeg`, a system-level block diagram.
+## Architecture illustration
 
-That diagram labels Anchor C as master, while the checked-in Anchor A firmware and presentation describe Anchor A as master. The diagram is therefore retained only in the local asset upload package as an unverified reference; do not use it as the authoritative topology until corrected.
+[`Architecture_flow_reference.svg`](Architecture_flow_reference.svg) is a vector redraw of the high-level architecture illustration supplied in the source ZIP.
 
-Hardware details visible in the source include ESP32-based anchors, a LoRa transceiver, and the anchor SPI pin map documented in the root README. The final ESP32-S3 tag firmware and a complete verified tag/anchor pin map were not present in the archive.
+**Important discrepancy:** the supplied diagram labels Anchor C as the master node. The checked-in Anchor A firmware and the main project presentation identify Anchor A as the master/aggregator. Treat this illustration as a historical reference, not a verified current topology; correct the master-anchor identity before using it as the final system architecture.
+
+This is a high-level block diagram, not an electrical schematic. The source ZIP did not contain editable electrical schematics, PCB source, BOM, Gerbers or manufacturing files.

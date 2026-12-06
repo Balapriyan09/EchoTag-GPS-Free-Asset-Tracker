@@ -1,11 +1,26 @@
 # Dataset
 
-The source archive's CSV and Excel dataset were inspected, but neither data file has been committed yet. The CSV contains 2,268 populated records plus 198 entirely blank trailing rows. The Excel workbook contains 2,268 rows. Both have 23 columns and only ANCHOR_A observations.
+The compressed working dataset and preparation helper are committed here.
 
-The CSV and workbook differ on 250 zone_label values for 5 m OBSTRUCTED_MID records. The two versions must remain separate until the project team confirms the intended label rule. The actual datasets are pending upload; therefore Dataset/prepare_dataset.py cannot be run until the compressed CSV is added as Dataset/master_dataset.csv.gz.
+## File
 
-Once the compressed CSV is added, run from the repository root:
+- `master_dataset.csv.xz` — cleaned copy of the supplied CSV, compressed with XZ. It contains 2,268 populated records and 23 columns; only the 198 fully empty trailing rows were removed.
+- `prepare_dataset.py` — extracts the compressed CSV to `Machine_Learning/master_dataset.csv`, the input path used by the training scripts.
 
-    python Dataset/prepare_dataset.py
+## Dataset label discrepancy
 
-The helper writes Machine_Learning/master_dataset.csv. See Documentation/PROJECT_AUDIT.md before training.
+The source ZIP also contained an Excel workbook with the same 2,268 records, but 250 `zone_label` values differ. For rows at 5 m with condition `OBSTRUCTED_MID`, the CSV says `MID`, while the workbook says `NEAR`.
+
+The checked-in compressed CSV preserves the CSV labels used by the supplied training scripts. This does not establish that those labels are physically correct. Confirm the intended labeling rule with the project team before treating the data as approved ground truth.
+
+The available dataset contains only `ANCHOR_A` observations. The live gateway can pool A/B/C measurements, so this data alone does not validate multi-anchor inference.
+
+## Prepare the ML input
+
+Run this from the repository root:
+
+```bash
+python Dataset/prepare_dataset.py
+```
+
+Python's standard-library `lzma` module decompresses the data; no extra package is needed for this step.

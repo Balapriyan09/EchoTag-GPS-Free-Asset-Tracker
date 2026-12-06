@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="1580" viewBox="0 0 850 1580" role="img" aria-labelledby="title desc">
+<title id="title">EchoTag system architecture reference</title>
+<desc id="desc">Vector redraw of the architecture diagram supplied in the source ZIP. The source diagram labels Anchor C as master, while the checked-in firmware identifies Anchor A as master. Treat this drawing as a reference, not verified implementation topology.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#27364b"/></marker>
+  <linearGradient id="tag" x2="0" y2="1"><stop stop-color="#fff2f3"/><stop offset="1" stop-color="#ffe0e5"/></linearGradient>
+  <linearGradient id="anchor" x2="0" y2="1"><stop stop-color="#f1f6ff"/><stop offset="1" stop-color="#e2ecff"/></linearGradient>
+  <linearGradient id="data" x2="0" y2="1"><stop stop-color="#f0faee"/><stop offset="1" stop-color="#e1f4dc"/></linearGradient>
+  <linearGradient id="pi" x2="0" y2="1"><stop stop-color="#f7f1ff"/><stop offset="1" stop-color="#ece2ff"/></linearGradient>
+  <linearGradient id="app" x2="0" y2="1"><stop stop-color="#fff8e8"/><stop offset="1" stop-color="#ffedc6"/></linearGradient>
+  <style>
+    .box{stroke-width:2.5;rx:18;ry:18}
+    .t{font-family:Arial,Helvetica,sans-serif;fill:#17243a;text-anchor:middle}
+    .h{font-size:27px;font-weight:700}
+    .s{font-size:21px}
+    .small{font-size:18px}
+    .link{fill:none;stroke:#27364b;stroke-width:3;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="850" height="1580" fill="#fff"/>
+<text x="425" y="45" class="t h">ECHOTAG — SYSTEM ARCHITECTURE</text>
+<text x="425" y="78" class="t small" fill="#6b7280">Reference redraw of the diagram supplied in the project ZIP</text>
+<rect x="290" y="105" width="270" height="66" class="box" fill="#fff" stroke="#a1a1aa"/>
+<text x="425" y="148" class="t h">START</text>
+<path d="M425 171 V213" class="link"/>
+<rect x="150" y="215" width="550" height="155" class="box" fill="url(#tag)" stroke="#d66a88"/>
+<text x="425" y="260" class="t h">EchoTag ON</text>
+<text x="425" y="295" class="t s">(BLE + RF + Motion Sensing)</text>
+<text x="280" y="345" class="t h" fill="#1d4ed8">Bluetooth</text>
+<text x="560" y="345" class="t h" fill="#334155">LoRa</text>
+<path d="M280 370 V420" class="link"/>
+<path d="M570 370 V420" class="link"/>
+<rect x="65" y="422" width="330" height="110" class="box" fill="url(#app)" stroke="#d9b24a"/>
+<text x="230" y="465" class="t h">Android App</text><text x="230" y="501" class="t s">BLE Scan &amp; Connect</text>
+<rect x="455" y="422" width="330" height="110" class="box" fill="url(#app)" stroke="#d9b24a"/>
+<text x="620" y="465" class="t h">EchoTag</text><text x="620" y="501" class="t s">Send LoRa Packets</text>
+<path d="M230 532 V585 H425 V630" class="link"/>
+<path d="M620 532 V585 H425 V630" class="link"/>
+<path d="M160 585 H690" fill="none" stroke="#27364b" stroke-width="3"/>
+<path d="M160 585 V630 M425 585 V630 M690 585 V630" class="link"/>
+<rect x="35" y="632" width="250" height="165" class="box" fill="url(#anchor)" stroke="#5d86d6"/>
+<text x="160" y="678" class="t h">Anchor A</text><text x="160" y="712" class="t s">(ESP32)</text><text x="160" y="753" class="t s">Measure</text><text x="160" y="780" class="t small">RSSI, SNR, PDR</text>
+<rect x="300" y="632" width="250" height="165" class="box" fill="url(#anchor)" stroke="#5d86d6"/>
+<text x="425" y="678" class="t h">Anchor C</text><text x="425" y="712" class="t s">(ESP32)</text><text x="425" y="753" class="t s" fill="#1d4ed8">MASTER NODE*</text><text x="425" y="780" class="t small">Measure &amp; Collect</text>
+<rect x="565" y="632" width="250" height="165" class="box" fill="url(#anchor)" stroke="#5d86d6"/>
+<text x="690" y="678" class="t h">Anchor B</text><text x="690" y="712" class="t s">(ESP32)</text><text x="690" y="753" class="t s">Measure</text><text x="690" y="780" class="t small">RSSI, SNR, PDR</text>
+<path d="M160 797 V855 H425 V885 M425 797 V885 M690 797 V855 H425" class="link"/>
+<rect x="230" y="887" width="390" height="120" class="box" fill="url(#data)" stroke="#78b96c"/>
+<text x="425" y="932" class="t h">Master (Anchor C)*</text><text x="425" y="970" class="t s">Collects Data from All Anchors</text>
+<path d="M425 1007 V1040" class="link"/>
+<rect x="230" y="1042" width="390" height="105" class="box" fill="url(#data)" stroke="#78b96c"/>
+<text x="425" y="1085" class="t h">Data Aggregation</text><text x="425" y="1120" class="t s">(Create Final Packet)</text>
+<path d="M425 1147 V1180" class="link"/>
+<rect x="230" y="1182" width="390" height="105" class="box" fill="url(#data)" stroke="#78b96c"/>
+<text x="425" y="1225" class="t h">Send Aggregated Data</text><text x="425" y="1260" class="t s">to Raspberry Pi</text>
+<path d="M425 1287 V1320" class="link"/>
+<rect x="80" y="1322" width="690" height="135" class="box" fill="url(#pi)" stroke="#9c7bd4"/>
+<text x="425" y="1367" class="t h">Raspberry Pi Processing</text>
+<text x="425" y="1407" class="t s">Filtering  •  Averaging  •  Distance Estimation</text>
+<text x="425" y="1438" class="t s">Zone Prediction  •  Confidence  •  Alerts</text>
+<text x="425" y="1498" class="t small">* The supplied image labels Anchor C as master. Checked-in firmware identifies Anchor A.</text>
+</svg>

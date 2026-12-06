@@ -1,35 +1,22 @@
 # GitHub publication status
 
-## Committed in this repository
+## Committed in this update
 
-- Anchor A master firmware (Wi-Fi credentials and Raspberry Pi address replaced by placeholders)
-- Shared Anchor B/C relay firmware (B default delay set to 700 ms; set C to 1,200 ms)
-- Earlier BLE captive-portal prototype, clearly separated from the missing final LoRa tag firmware
-- Raspberry Pi UDP/MQTT gateway and UDP test sender
-- Zone classifier, obstacle classifier, distance regressors, prediction helpers, and result plotting source scripts
-- README, architecture notes, dataset audit, results audit, requirements, and preparation helper
+- `Dataset/master_dataset.csv.xz`: cleaned working copy of the supplied master CSV (2,268 populated rows, 23 columns)
+- `Dataset/prepare_dataset.py`: standard-library XZ extraction helper that writes to the ML scripts' expected input path
+- `Hardware/Architecture_flow_reference.svg`: vector redraw of the architecture diagram supplied in the ZIP, with a clear warning about the master-anchor discrepancy
+- Updated dataset, hardware, ML and root documentation
 
-## Reviewed, but not committed yet
+## Dataset note
 
-The following binary/data artifacts are in the local archive and have been reviewed. They still need to be added to the repository:
+The source ZIP's CSV had 198 completely blank trailing rows; those alone were removed from the committed working copy. The CSV has 2,268 records and 23 columns. The accompanying Excel workbook has 2,268 records but differs on 250 `zone_label` entries: at 5 m with condition `OBSTRUCTED_MID`, CSV labels are `MID` and workbook labels are `NEAR`. The checked-in training copy uses the CSV labels. Confirm the intended label rule with the team before treating it as approved ground truth.
 
-- `master_dataset.csv` and `master_Dataset1.xlsx` (plus a workbook-to-CSV export for diffing)
-- `distance_plot_prediction_results.csv`
-- `zone_confusion_matrix.png`
-- `obstacle_confusion_matrix.png`
-- `actual_vs_predicted_distance.png`
-- `regression_error_vs_actual_distance.png`
-- `Architecture.jpeg` (reference only; it labels Anchor C as master, conflicting with source code)
+The available dataset contains only Anchor A observations. The live gateway can pool A/B/C measurements; this mismatch still needs validation.
 
-The local upload bundle preserves these files under `Dataset/`, `Results/`, and `Hardware/`. Copy those folders into the repository root and commit them. The original CSV includes 198 entirely blank trailing rows; its cleaned copy removes only those blank rows. The Excel workbook and CSV disagree on 250 zone labels. Keep both dataset versions until the project team confirms the intended labels.
+## Intentionally not included
 
-## Intentionally withheld
+- Seven Joblib/Pickle model binaries. Recreate them from the checked-in scripts; load only model files that you trust.
+- Original presentation and poster. They contain contributor names and student IDs; obtain team consent and make redacted public copies first.
+- Final ESP32-S3 LoRa tag firmware, Android app source, editable schematics, PCB design, BOM and Gerbers. These were not present in the supplied ZIP.
 
-- Seven Joblib/Pickle model binaries. Recreate them from the scripts after resolving the dataset-label discrepancy and record Python, scikit-learn, and Joblib versions. Do not load untrusted pickle files.
-- Original poster and presentation. They contain contributor names and student IDs. Obtain team consent and create redacted publication copies before adding them.
-
-## Remaining implementation gaps
-
-The archive does not include the final ESP32-S3 LoRa tag firmware, Android application source, or editable schematic/PCB design files. The included `ECHO_TAG_FINAL.ino` is an earlier BLE scanner and Wi-Fi captive-portal prototype, not the final LoRa tag implementation.
-
-The current dataset contains only Anchor A rows while the live gateway pools measurements across A, B, and C. This train/inference feature-distribution mismatch still needs end-to-end validation.
+The vector diagram is a redraw of the supplied high-level architecture illustration, not an electrical schematic. It retains the diagram's Anchor C master label as historical source content, while prominently documenting that the checked-in firmware identifies Anchor A as master.
